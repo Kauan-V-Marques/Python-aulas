@@ -2,6 +2,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
 ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)
+![Tests](https://github.com/Kauan-V-Marques/Python-aulas/actions/workflows/tests.yml/badge.svg)
 
 Registro dos meus primeiros passos em Python (2023), com os exercícios e exemplos que fiz acompanhando o curso de Python da Hashtag Treinamentos. Os exemplos usam situações do dia a dia de uma empresa, como metas de vendas, faturamento, produtos e estoque.
 
@@ -19,6 +20,24 @@ Registro dos meus primeiros passos em Python (2023), com os exercícios e exempl
 
 Algumas células usam `input()` e esperam que você digite um valor para continuar.
 
+## Exercícios revisados (com testes)
+
+Voltei aos exercícios dos notebooks e reescrevi os principais como funções reutilizáveis, com type hints, docstrings e testes automatizados. Os notebooks ficaram como estavam, como registro do começo.
+
+| Módulo | Funções |
+|---|---|
+| [`exercises/sales.py`](exercises/sales.py) | `tiered_bonus`, `flat_bonus`, `count_above_target`, `best_and_worst_month`, `year_over_year_growth` |
+| [`exercises/inventory.py`](exercises/inventory.py) | `stock_lookup`, `needs_restock`, `factories_below_minimum` |
+
+Na revisão também corrigi dois problemas dos notebooks: o bônus calculado com `bonus + 0.03 * jogos` (sem atribuição, o valor era descartado) e a lista de fábricas abaixo do estoque mínimo, que repetia a mesma fábrica uma vez para cada item.
+
+```bash
+pip install -r requirements-dev.txt
+pytest -v
+```
+
+Os testes rodam a cada push no GitHub Actions (Python 3.10 e 3.12).
+
 ## Onde isso me levou
 
 Esses estudos foram a base para projetos maiores em Python, como o [AGV teleoperado com realidade aumentada](https://github.com/Kauan-V-Marques/AGV) (Flask, OpenCV e Kinect).
@@ -34,6 +53,8 @@ A record of my first steps in Python (2023): exercises and examples from the Has
 
 - **Part 1:** `print`, variables and types, `input`, string formatting, comparison operators, `if` / `elif` / `else`
 - **Part 2:** string methods, lists and their methods, list copies, `for` loops, `enumerate`, nested lists
+
+The main exercises were later revisited as reusable, type-hinted functions in [`exercises/`](exercises/) with a pytest suite that runs on GitHub Actions (`pip install -r requirements-dev.txt && pytest`).
 
 Open the notebooks directly in Google Colab using the badges above. These studies laid the groundwork for larger Python projects such as my [teleoperated AGV with augmented reality](https://github.com/Kauan-V-Marques/AGV).
 
