@@ -59,6 +59,6 @@ def year_over_year_growth(
         raise ValueError("products, previous and current must have the same length")
     return {
         product: round(now / before - 1, 4)
-        for product, before, now in zip(products, previous, current)
+        for product, before, now in zip(products, previous, current, strict=True)
         if before > 0 and now > before
     }

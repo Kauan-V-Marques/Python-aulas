@@ -34,10 +34,11 @@ Na revisão também corrigi dois problemas dos notebooks: o bônus calculado com
 
 ```bash
 pip install -r requirements-dev.txt
+ruff check .
 pytest -v
 ```
 
-Os testes rodam a cada push no GitHub Actions (Python 3.10 e 3.12).
+O lint (ruff) e os testes rodam a cada push no GitHub Actions (Python 3.10 e 3.12).
 
 ## Onde isso me levou
 

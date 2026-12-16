@@ -44,6 +44,6 @@ def factories_below_minimum(
         raise ValueError("factories and stock_by_factory must have the same length")
     return [
         factory
-        for factory, items in zip(factories, stock_by_factory)
+        for factory, items in zip(factories, stock_by_factory, strict=True)
         if any(quantity < minimum for quantity in items)
     ]
