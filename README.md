@@ -28,8 +28,9 @@ Voltei aos exercícios dos notebooks e reescrevi os principais como funções re
 |---|---|
 | [`exercises/sales.py`](exercises/sales.py) | `tiered_bonus`, `flat_bonus`, `count_above_target`, `best_and_worst_month`, `year_over_year_growth` |
 | [`exercises/inventory.py`](exercises/inventory.py) | `stock_lookup`, `needs_restock`, `factories_below_minimum` |
+| [`exercises/text.py`](exercises/text.py) | `email_domain`, `email_provider`, `looks_like_email`, `financial_summary` |
 
-Na revisão também corrigi dois problemas dos notebooks: o bônus calculado com `bonus + 0.03 * jogos` (sem atribuição, o valor era descartado) e a lista de fábricas abaixo do estoque mínimo, que repetia a mesma fábrica uma vez para cada item.
+Na revisão também corrigi dois problemas dos notebooks: o bônus calculado com `bonus + 0.03 * jogos` (sem atribuição, o valor era descartado) e a lista de fábricas abaixo do estoque mínimo, que repetia a mesma fábrica uma vez para cada item. Nos exercícios de texto, o servidor do e-mail era lido com uma fatia fixa (`email[11:15]`), que só funcionava para um endereço específico; agora ele é obtido separando no `@`.
 
 ```bash
 pip install -r requirements-dev.txt
