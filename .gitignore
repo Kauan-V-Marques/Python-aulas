@@ -8,3 +8,7 @@ venv/
 .coverage
 coverage.xml
 htmlcov/
+
+# Pipeline outputs
+charts/
+*.sqlite

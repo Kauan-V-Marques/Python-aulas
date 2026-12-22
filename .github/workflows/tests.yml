@@ -24,7 +24,9 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
-          cache-dependency-path: requirements-dev.txt
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
       - name: Install
         run: pip install -r requirements-dev.txt
       - name: Lint and format check
@@ -35,3 +37,24 @@ jobs:
         run: pytest -v --cov --cov-report=term-missing
       - name: Smoke test the report CLI
         run: python -m exercises --target 20000
+      - name: Smoke test the data pipeline
+        run: python -m exercises.pipeline --db vendas.sqlite --charts charts --usd-rate 5.5
+
+  notebook:
+    # Executes the part 3 notebook from top to bottom, so it can't go stale
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+      - name: Install
+        run: pip install -r requirements.txt nbconvert ipykernel
+      - name: Execute notebook
+        run: >-
+          jupyter nbconvert --to notebook --execute
+          --output-dir "$RUNNER_TEMP" parte-3-dados-pandas-sql-e-graficos.ipynb

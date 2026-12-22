@@ -1,0 +1,53 @@
+Data Venda;Vendedor;Região;Produto;Qtd;Valor Unitário
+2024-05-09;ana souza;Sul; mouse ;5;89.90
+04/06/2024;Marcus Lima;Sul;Mouse;5;89,90
+22/06/2024;julia prado;Sudeste;Monitor;3;1199,00
+05/03/2024;maria  costa;Sudeste;Teclado;3;189.90
+24/01/2024;ANA SOUZA;Sul;Teclado;3;189,90
+21/04/2024;julia prado;Centro-Oeste;Mouse;1;89,90
+27/01/2024;ana souza;Sul;Teclado;2;189.90
+23/01/2024;Julia Prado;Centro-Oeste;Headset;1;R$ 349.00
+16/06/2024;Maria Costa;Sudeste; teclado ;1;R$ 189.90
+22/06/2024;Maria Costa;Sul;Headset;1;abc
+21/04/2024;Maria Costa;Sul;Notebook;3;4.299,90
+25/01/2024;Marcus Lima;Sudeste; mouse ;2;89,90
+20/04/2024;João Silva;Sudeste; headset ;3;349,00
+2024-03-12;João Silva;Centro-Oeste;Headset;5;349,00
+23/02/2024;ana souza;Sul;Monitor;5;1199,00
+12/03/2024;Ana Souza;Sul;Mouse;-1;89,90
+2024-06-09;ana souza;Centro-Oeste;Monitor;2;1.199,00
+15/04/2024;Marcus Lima;Sudeste;Monitor;dois;1.199,00
+07/03/2024;marcus lima ;Centro-Oeste;Monitor;5;R$ 1.199,00
+11/06/2024;Maria Costa;Sul;Headset;1;349.00
+2024-02-28;marcus lima ;;Headset;2;349,00
+04/04/2024;Julia Prado;Sul;Notebook;3;4.299,90
+20/05/2024;;Nordeste;Mouse;2;89,90
+2024-01-18;marcus lima ;Sul;Headset;1;349.00
+07/03/2024;julia prado;Sul; mouse ;1;R$ 89.90
+2024-06-02;Ana Souza;Sul;Notebook;2;4.299,90
+2024-05-15;  joão silva;Sudeste;Notebook;2;4299,90
+19/05/2024;Ana Souza;Sul;Mouse;3;89.90
+08/02/2024;Julia Prado;Sul;Notebook;5;R$ 4.299,90
+31/02/2024;Julia Prado;Sul;Teclado;1;189,90
+2024-05-11;JOÃO SILVA ;;Headset;2;R$ 349.00
+2024-03-27;JOÃO SILVA ;;Teclado;2;189.90
+2024-03-05;Ana Souza;Sul; monitor ;2;1.199,00
+15/02/2024;marcus lima ;Nordeste;Monitor;1;1.199,00
+04/04/2024;Maria Costa;Sul;Headset;5;R$ 349.00
+18/04/2024;Julia Prado;Nordeste;Headset;5;349.00
+25/05/2024;Maria Costa;Sudeste;Mouse;5;89.90
+2024-04-16;Maria Costa;Sudeste;Monitor;1;R$ 1.199,00
+2024-02-20;julia prado;Nordeste;Teclado;2;R$ 189.90
+11/01/2024;ana souza;Sul;Mouse;2;89.90
+06/05/2024;marcus lima ;Sul;Mouse;1;R$ 89.90
+2024-01-16;Julia Prado;; headset ;2;R$ 349.00
+07/02/2024;Maria Costa;Sul;Notebook;1;4.299,90
+20/02/2024;  joão silva;Sul; teclado ;5;189.90
+20/05/2024;ana souza;Sudeste; headset ;2;349.00
+03/06/2024;João Silva;Sul;;1;349,00
+16/03/2024;Maria Costa;Centro-Oeste;Mouse;5;89,90
+2024-01-18;marcus lima ;Sul;Headset;1;349.00
+20/02/2024;  joão silva;Sul; teclado ;5;189.90
+03/06/2024;julia prado;Nordeste;Monitor;1;1.199,00
+2024-01-25;Marcus Lima;Nordeste;Mouse;2;89.90
+2024-04-04;Marcus Lima;;Notebook;1;4.299,90

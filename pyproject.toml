@@ -1,9 +1,10 @@
 [project]
 name = "python-aulas"
-version = "1.1.0"
-description = "First Python studies (2023) with the notebook exercises revisited as tested functions"
+version = "2.0.0"
+description = "Python learning path: first studies (2023) revisited as tested functions, then pandas, SQL, APIs and charts"
 readme = "README.md"
 requires-python = ">=3.10"
+dependencies = ["pandas>=2.2", "matplotlib>=3.8"]
 authors = [{ name = "Kauan Victor Marques" }]
 
 [tool.pytest.ini_options]
