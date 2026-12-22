@@ -1,63 +1,117 @@
-# Python: primeiros estudos
+# Python: first steps
 
-![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.10%20|%203.12%20|%203.13-3776AB?logo=python&logoColor=white)
 ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)
 ![Tests](https://github.com/Kauan-V-Marques/Python-aulas/actions/workflows/tests.yml/badge.svg)
 
-Registro dos meus primeiros passos em Python (2023), com os exercícios e exemplos que fiz acompanhando o curso de Python da Hashtag Treinamentos. Os exemplos usam situações do dia a dia de uma empresa, como metas de vendas, faturamento, produtos e estoque.
+A record of my first steps in Python (2023): the exercises and examples I wrote while following the Hashtag
+Treinamentos Python course. The examples use everyday business situations such as sales targets, revenue,
+products and inventory.
 
-## Conteúdo
+Later I came back to these exercises and rewrote the main ones as **reusable, type-hinted and tested
+functions**, fixing the bugs I found along the way. The notebooks were kept as they were, as a record of
+where I started.
 
-| Notebook | Assuntos | Abrir |
+## How the repository is organized
+
+```mermaid
+flowchart LR
+    nb1["parte-1 notebook<br/>variables, input, if"] --> ex
+    nb2["parte-2 notebook<br/>strings, lists, for"] --> ex
+    ex["exercises/<br/>pure functions<br/>type hints + docstrings"] --> tests["tests/ + doctests<br/>pytest"]
+    ex --> cli["python -m exercises<br/>report on the notebook data"]
+    tests --> ci["GitHub Actions<br/>ruff + pytest + coverage<br/>Python 3.10 / 3.12 / 3.13"]
+```
+
+## Notebooks
+
+| Notebook | Topics | Open |
 |---|---|---|
-| [Parte 1](parte-1-variaveis-input-e-if.ipynb) | `print`, variáveis e tipos (`int`, `float`, `str`, `bool`), `input`, formatação com `format`, operadores de comparação, `if` / `elif` / `else` | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Kauan-V-Marques/Python-aulas/blob/main/parte-1-variaveis-input-e-if.ipynb) |
-| [Parte 2](parte-2-strings-listas-e-for.ipynb) | métodos de string, formatação de texto, listas (`index`, `append`, `remove`, `pop`, `split`, `sum`, `max`, `min`), cópia de listas, laço `for`, `enumerate`, listas dentro de listas (controle de estoque) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Kauan-V-Marques/Python-aulas/blob/main/parte-2-strings-listas-e-for.ipynb) |
+| [Part 1](parte-1-variaveis-input-e-if.ipynb) | `print`, variables and types (`int`, `float`, `str`, `bool`), `input`, `format`, comparison operators, `if` / `elif` / `else` | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Kauan-V-Marques/Python-aulas/blob/main/parte-1-variaveis-input-e-if.ipynb) |
+| [Part 2](parte-2-strings-listas-e-for.ipynb) | string methods, text formatting, lists (`index`, `append`, `remove`, `pop`, `split`, `sum`, `max`, `min`), copying lists, `for` loops, `enumerate`, nested lists (inventory control) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Kauan-V-Marques/Python-aulas/blob/main/parte-2-strings-listas-e-for.ipynb) |
 
-## Como abrir
+The notebooks are in Portuguese. Open them in the browser with the Colab badges, or locally with
+`pip install notebook && jupyter notebook`. Some cells call `input()` and wait for a value.
 
-- **No navegador:** clique em "Open in Colab" na tabela acima.
-- **No computador:** com Python instalado, rode `pip install notebook` e depois `jupyter notebook` nesta pasta.
+## Revisited exercises
 
-Algumas células usam `input()` e esperam que você digite um valor para continuar.
-
-## Exercícios revisados (com testes)
-
-Voltei aos exercícios dos notebooks e reescrevi os principais como funções reutilizáveis, com type hints, docstrings e testes automatizados. Os notebooks ficaram como estavam, como registro do começo.
-
-| Módulo | Funções |
+| Module | Functions |
 |---|---|
-| [`exercises/sales.py`](exercises/sales.py) | `tiered_bonus`, `flat_bonus`, `count_above_target`, `best_and_worst_month`, `year_over_year_growth` |
-| [`exercises/inventory.py`](exercises/inventory.py) | `stock_lookup`, `needs_restock`, `factories_below_minimum` |
+| [`exercises/sales.py`](exercises/sales.py) | `tiered_bonus`, `flat_bonus`, `count_above_target`, `sellers_who_hit_target`, `best_and_worst_month`, `year_over_year_growth`, `revenue_by_product` |
+| [`exercises/inventory.py`](exercises/inventory.py) | `stock_lookup`, `needs_restock`, `items_below_minimum`, `factories_below_minimum` |
 | [`exercises/text.py`](exercises/text.py) | `email_domain`, `email_provider`, `looks_like_email`, `financial_summary` |
 
-Na revisão também corrigi dois problemas dos notebooks: o bônus calculado com `bonus + 0.03 * jogos` (sem atribuição, o valor era descartado) e a lista de fábricas abaixo do estoque mínimo, que repetia a mesma fábrica uma vez para cada item. Nos exercícios de texto, o servidor do e-mail era lido com uma fatia fixa (`email[11:15]`), que só funcionava para um endereço específico; agora ele é obtido separando no `@`.
+Every function returns a value instead of printing, has a docstring with a runnable example (checked as a
+doctest) and raises a clear `ValueError` for invalid input (mismatched lists, negative quantities, a
+non-positive target, a rate outside 0–1...).
+
+### Bugs fixed during the review
+
+| Where | Problem in the original code | Fix |
+|---|---|---|
+| Part 1, game bonus | `bonus + 0.03 * jogos` without assignment, so the result was discarded | the bonus functions always assign and return the value |
+| Part 2, factories | a factory was printed once for **each** item below the minimum | `factories_below_minimum` lists each factory once, in order |
+| Part 2, e-mail | the provider was read with a fixed slice (`email[11:15]`) that only worked for one address | split on the last `@` |
+| `needs_restock` | custom minimums like `{"Bebidas": 10}` never matched, because only the category was normalized | category and keys are both case/space-insensitive |
+| `stock_lookup` | lists of different lengths could return the wrong quantity or raise `IndexError` | validated up front |
+
+### Report on the notebook data
+
+```bash
+python -m exercises                  # default target 10,000 and minimum stock 50
+python -m exercises --target 20000 --minimum 30
+```
+
+```text
+== Sales ==
+Best month: nov | worst month: dez
+Sellers who hit the 10,000 target: 3 of 6 (João, Julia, Ana)
+  iphone: +70.5% vs. last year
+  ...
+== Inventory ==
+  dolly: only 20 units (minimum 50)
+  red bull: only 23 units (minimum 50)
+Factories with items below the minimum: Lira Manufacturing, Python Manufaturas
+```
+
+## Running the checks
 
 ```bash
 pip install -r requirements-dev.txt
-ruff check .
-pytest -v
+ruff check . && ruff format --check .
+pytest                     # unit tests + doctests
+pytest --cov               # with coverage (the build requires at least 95%)
 ```
 
-O lint (ruff) e os testes rodam a cada push no GitHub Actions (Python 3.10 e 3.12).
+The same commands are available as `make install`, `make lint`, `make test`, `make cov` and `make report`.
+GitHub Actions runs lint, format check, tests with coverage and a smoke test of the report CLI on every push,
+on Python 3.10, 3.12 and 3.13.
 
-## Onde isso me levou
+## Project structure
 
-Esses estudos foram a base para projetos maiores em Python, como o [AGV teleoperado com realidade aumentada](https://github.com/Kauan-V-Marques/AGV) (Flask, OpenCV e Kinect).
+```text
+parte-1-variaveis-input-e-if.ipynb   original notebook, part 1
+parte-2-strings-listas-e-for.ipynb   original notebook, part 2
+exercises/                           revisited exercises (sales, inventory, text) + report CLI
+tests/                               pytest suite
+pyproject.toml                       pytest, coverage and ruff configuration
+requirements-dev.txt, Makefile       development tools and shortcuts
+```
+
+## Where this led me
+
+These studies were the foundation for larger Python projects, such as the
+[teleoperated AGV with augmented reality](https://github.com/Kauan-V-Marques/AGV) (Flask, OpenCV and Kinect).
 
 ---
 
 <details>
-<summary>English</summary>
+<summary>Resumo em português</summary>
 
-### Python: first steps
-
-A record of my first steps in Python (2023): exercises and examples from the Hashtag Treinamentos Python course, built around everyday business cases such as sales targets, revenue, products and inventory.
-
-- **Part 1:** `print`, variables and types, `input`, string formatting, comparison operators, `if` / `elif` / `else`
-- **Part 2:** string methods, lists and their methods, list copies, `for` loops, `enumerate`, nested lists
-
-The main exercises were later revisited as reusable, type-hinted functions in [`exercises/`](exercises/) with a pytest suite that runs on GitHub Actions (`pip install -r requirements-dev.txt && pytest`).
-
-Open the notebooks directly in Google Colab using the badges above. These studies laid the groundwork for larger Python projects such as my [teleoperated AGV with augmented reality](https://github.com/Kauan-V-Marques/AGV).
+Registro dos meus primeiros passos em Python (2023), com os exercícios do curso da Hashtag Treinamentos
+sobre metas de vendas, faturamento, produtos e estoque. Depois reescrevi os principais exercícios como
+funções com type hints, docstrings, validação de entrada e testes (incluindo doctests), corrigi os bugs
+encontrados e adicionei um relatório em linha de comando (`python -m exercises`). Os notebooks ficaram
+como estavam, como registro do começo.
 
 </details>

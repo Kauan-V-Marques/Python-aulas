@@ -1,6 +1,22 @@
+[project]
+name = "python-aulas"
+version = "1.1.0"
+description = "First Python studies (2023) with the notebook exercises revisited as tested functions"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Kauan Victor Marques" }]
+
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["exercises", "tests"]
 pythonpath = ["."]
+addopts = "--doctest-modules -ra"
+
+[tool.coverage.run]
+source = ["exercises"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 95
 
 [tool.ruff]
 line-length = 100
@@ -8,4 +24,4 @@ target-version = "py310"
 include = ["exercises/**/*.py", "tests/**/*.py"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B"]
+select = ["E", "F", "I", "UP", "B", "SIM"]

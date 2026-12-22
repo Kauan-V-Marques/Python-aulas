@@ -4,3 +4,7 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 venv/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/

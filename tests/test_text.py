@@ -49,3 +49,24 @@ def test_financial_summary_shows_negative_profit():
 def test_financial_summary_rejects_zero_revenue():
     with pytest.raises(ValueError):
         financial_summary(0, 100)
+
+
+@pytest.mark.parametrize("value", [None, 42, ["a@b.com"]])
+def test_looks_like_email_handles_non_strings(value):
+    assert looks_like_email(value) is False
+
+
+def test_email_domain_rejects_non_strings():
+    with pytest.raises(TypeError):
+        email_domain(None)
+
+
+def test_email_domain_uses_the_last_at_sign():
+    # rpartition keeps everything after the last "@" as the domain
+    assert email_domain("weird@name@gmail.com") == "gmail.com"
+
+
+def test_financial_summary_with_large_values_and_zero_cost():
+    assert financial_summary(1_234_567.891, 0) == (
+        "Revenue 1,234,567.89 | Profit +1,234,567.89 | Margin 100.0%"
+    )
